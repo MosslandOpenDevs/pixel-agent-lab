@@ -1,4 +1,5 @@
 import Phaser from "phaser";
+import { AO_PLAN_PROMOTION_PAUSED_SINCE, aoPromotionPausedNote } from "../services/ao-promotion.ts";
 import type { DataBridge } from "../services/data-bridge.ts";
 import { str } from "../ui/html.ts";
 import { reducedMotion } from "../ui/motion.ts";
@@ -22,6 +23,10 @@ const PLAN_SCORE = 7;
 const PROJECT_SCORE = 8;
 const PLAN_AT = 0.55;
 const PROJECT_AT = 0.8;
+// While AO promotes no plans (see ao-promotion.ts) the belt promotes none
+// either: the markers stay as score lines, every idea rides to the end as an
+// idea, and a caption says why. AO's own totals below are unaffected.
+const PROMOTION_PAUSED = AO_PLAN_PROMOTION_PAUSED_SINCE !== null;
 /** A point along the belt, as a fraction of its length. */
 const beltX = (frac: number): number => BELT_LEFT + (BELT_RIGHT - BELT_LEFT) * frac;
 
@@ -150,19 +155,21 @@ export class AOZone {
     }
 
     private createBeltLabels(): void {
-        this.scene.add.text(beltX(PLAN_AT), BELT_Y - 13, `score\u2265${PLAN_SCORE}\u2192Plan`, {
+        this.scene.add.text(beltX(PLAN_AT), BELT_Y - 13, PROMOTION_PAUSED ? `score\u2265${PLAN_SCORE}` : `score\u2265${PLAN_SCORE}\u2192Plan`, {
             fontFamily: "monospace", fontSize: "8px", color: "#fcd34dcc",
         }).setDepth(12);
-        this.scene.add.text(beltX(PROJECT_AT), BELT_Y - 13, `\u2265${PROJECT_SCORE}\u2192Project`, {
+        this.scene.add.text(beltX(PROJECT_AT), BELT_Y - 13, PROMOTION_PAUSED ? `\u2265${PROJECT_SCORE}` : `\u2265${PROJECT_SCORE}\u2192Project`, {
             fontFamily: "monospace", fontSize: "8px", color: "#4ade80cc",
         }).setDepth(12);
 
         this.scene.add.text(BELT_LEFT, BELT_Y + BELT_H + 8, "\u2190 Ideas enter", {
             fontFamily: "monospace", fontSize: "7px", color: "#f59e0b44",
         }).setDepth(10);
-        this.scene.add.text(BELT_RIGHT - 80, BELT_Y + BELT_H + 8, "Plans/Projects out \u2192", {
-            fontFamily: "monospace", fontSize: "7px", color: "#22c55e44",
-        }).setDepth(10);
+        if (!PROMOTION_PAUSED) {
+            this.scene.add.text(BELT_RIGHT - 80, BELT_Y + BELT_H + 8, "Plans/Projects out \u2192", {
+                fontFamily: "monospace", fontSize: "7px", color: "#22c55e44",
+            }).setDepth(10);
+        }
     }
 
     private createFunnel(): void {
@@ -171,6 +178,15 @@ export class AOZone {
                 fontFamily: "monospace", fontSize: "10px", color: "#fcd34d",
                 backgroundColor: "#0b1226ee", padding: { x: 8, y: 4 },
             }).setOrigin(0.5).setDepth(12);
+
+        if (PROMOTION_PAUSED) {
+            const note = aoPromotionPausedNote();
+            this.scene.add.text(ZONE_X + ZONE_W / 2, ZONE_Y + ZONE_H - 58,
+                `${note.charAt(0).toUpperCase()}${note.slice(1)} \u00b7 totals are AO's own`, {
+                    fontFamily: "monospace", fontSize: "9px", color: "#fde68a",
+                    backgroundColor: "#0b1226ee", padding: { x: 6, y: 3 },
+                }).setOrigin(0.5).setDepth(12);
+        }
     }
 
     update(dt: number, dataBridge: DataBridge): void {
@@ -252,7 +268,7 @@ export class AOZone {
                 b.x += dt * 0.04;
 
                 // transform at score thresholds
-                if (b.x >= planX && b.score >= PLAN_SCORE) {
+                if (!PROMOTION_PAUSED && b.x >= planX && b.score >= PLAN_SCORE) {
                     b.sprite.setTexture("plan-doc");
                     b.sprite.setDisplaySize(18, 16);
                     if (b.score >= PROJECT_SCORE && b.x >= projectX) {
@@ -263,7 +279,7 @@ export class AOZone {
                 }
 
                 // low-score items fade after passing threshold zone
-                if (b.x >= planX && b.score < PLAN_SCORE) {
+                if (!PROMOTION_PAUSED && b.x >= planX && b.score < PLAN_SCORE) {
                     b.phase = "fading";
                 }
 

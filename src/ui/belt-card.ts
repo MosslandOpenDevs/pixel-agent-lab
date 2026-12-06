@@ -1,3 +1,4 @@
+import { aoPromotionPausedNote } from "../services/ao-promotion.ts";
 import type { ConnState } from "../services/data-bridge.ts";
 import { esc, str } from "./html.ts";
 import { lapsed, liveBadge } from "./live-badge.ts";
@@ -146,9 +147,10 @@ function aoHtml(i: Extract<BeltCardInput, { zone: "ao" }>): string {
         return `<li><span class="bc-score ${cls}">${score === null ? NA : score.toFixed(1)}</span> `
             + `<span class="bc-t"${ko ? ` lang="ko"` : ""}>${esc(cut(title, 120))}</span></li>`;
     }).join("");
+    const paused = aoPromotionPausedNote();
     return `<div class="bc-head">${headHtml(`AO · ${debatesOld ? "debates last received" : "latest debates"}`, "AO", i.state, true)}</div>`
         + debateHtml
-        + `<h3 class="bc-h2">${old ? "Ideas last received" : "Latest ideas"} <span class="bc-dim">score ≥${PLAN_SCORE} plan · ≥${PROJECT_SCORE} project</span></h3>`
+        + `<h3 class="bc-h2">${old ? "Ideas last received" : "Latest ideas"} <span class="bc-dim">score ≥${PLAN_SCORE} plan · ≥${PROJECT_SCORE} project${paused ? ` · ${paused}` : ""}</span></h3>`
         + (ideas ? `<ol class="bc-list">${ideas}</ol>` : `<p class="bc-empty">No ideas to show yet.</p>`)
         + `<p class="bc-total">Total projects: ${figure(i.projects)}${old ? " (last received)" : ""}</p>`
         + `<p class="bc-note">Idea and plan totals are in ${PANEL}.</p>`;

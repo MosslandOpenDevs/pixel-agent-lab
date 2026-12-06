@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { beltCardHtml, trustAverage, type BeltState } from "../src/ui/belt-card.ts";
+import { AO_PLAN_PROMOTION_PAUSED_SINCE, aoPromotionPausedNote } from "../src/services/ao-promotion.ts";
 
 /**
  * The phone's text for a belt view, which the canvas draws at 3–6 px there.
@@ -78,6 +79,16 @@ describe("the Algora card", () => {
 
 describe("the AO card", () => {
     const base = { zone: "ao" as const, state: LIVE, debatesErrored: false, projects: 5 };
+
+    it("says plan promotion is paused, and since when, for as long as the one switch says so", () => {
+        // README.md / README.ko.md state this date.
+        expect(AO_PLAN_PROMOTION_PAUSED_SINCE).toBe("2026-12-06");
+        expect(aoPromotionPausedNote()).toBe("plan promotion paused since 2026-12-06");
+        // Flipping the switch to null removes the words.
+        expect(aoPromotionPausedNote(null)).toBe("");
+        const text = textOf(beltCardHtml({ ...base, debates: [], ideas: [] }));
+        expect(text).toContain("score ≥7 plan · ≥8 project · plan promotion paused since 2026-12-06");
+    });
 
     it("shows the latest debates with their context, the latest ideas with scores, and the project total", () => {
         const html = beltCardHtml({
