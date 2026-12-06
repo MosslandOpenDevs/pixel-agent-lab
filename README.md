@@ -50,7 +50,7 @@ The three services are independent. Their stage labels illustrate each service's
 | View | Displays |
 | --- | --- |
 | **Algora · Sense & Detect** | A vertical signal belt, nine workflow stages, and agent clusters. The belt consumes a merged queue of signals fetched from **all three services**, not only Algora. |
-| **AO · Debate & Plan** | Cached AO ideas and scores, topics and context snippets from the three latest debates, and AO's own Ideas / Plans / Projects totals. Idea bubbles illustrate score thresholds of 7 for a plan and 8 for a project. |
+| **AO · Debate & Plan** | Cached AO ideas and scores, topics and context snippets from the three latest debates, and AO's own Ideas / Plans / Projects totals. AO has promoted no new plans since 2026-12-06, so the belt carries ideas with their scores and marks the 7 (plan) and 8 (project) score lines without turning ideas into plans or projects, and the view says that promotion is paused. |
 | **Bridge · Execute & Verify** | An L0–L4 workflow, specialist agents, proposal totals from stats, agent trust, and recent outcomes. The monitor does not fetch the full proposal collection. |
 
 See [the service overview](docs/mossland-services-overview.md) (in Korean) for responsibilities and the conceptual governance loop. Its cross-service handoff model is a design sketch, not how the services run today.
