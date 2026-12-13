@@ -157,3 +157,7 @@ This identifies the served frontend build. Its timestamp is the **build time**, 
 - [Mossland ecosystem registry](https://links.moss.land) — service discovery and lifecycle metadata.
 - [mossland-pixelops](https://github.com/MosslandOpenDevs/mossland-pixelops) — a related event-sourced pixel-art operations map.
 - [MIT License](LICENSE).
+
+---
+
+Authoring: **AI-assisted · human-reviewed** (selected service descriptions revised since September 2026) · [AI-Generated Content Labelling Policy v1.0](https://github.com/mossland/Disclosure-and-Materials/blob/main/disclosures/2026/2026-09-16_ai-content-labelling-policy.md)
