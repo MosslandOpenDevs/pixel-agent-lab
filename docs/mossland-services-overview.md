@@ -308,3 +308,7 @@ Dashboard에서 확인되는 KPI:
 - **Bridge**는 “실제로 무엇이 수행됐는지”를 검증 가능한 결과로 남긴다.
 
 개념적으로는 이 3개가 결합되어 Mossland의 에이전트 거버넌스 운영 루프를 이룬다. 현재는 세 서비스가 독립적으로 운영되며, 이 루프를 잇는 서비스 간 데이터 전달은 구현되어 있지 않다.
+
+---
+
+작성 방식: **AI 보조 · 사람 검토** (2026년 9월에 추가한 문서 상태 안내) · [AI 생성 콘텐츠 표시 정책 v1.0](https://github.com/mossland/Disclosure-and-Materials/blob/main/disclosures/2026/2026-09-16_ai-content-labelling-policy.md)

@@ -157,3 +157,7 @@ npm run serve         # PM2 오리진과 같은 방식으로 dist/를 6300 포�
 - [Mossland 생태계 레지스트리](https://links.moss.land) — 서비스 검색과 라이프사이클 메타데이터.
 - [mossland-pixelops](https://github.com/MosslandOpenDevs/mossland-pixelops) — 관련 프로젝트인 이벤트 소싱 기반 픽셀 아트 운영 지도.
 - [MIT 라이선스](LICENSE).
+
+---
+
+작성 방식: **AI 보조 · 사람 검토** (2026년 9월 이후 서비스 설명 수정분) · [AI 생성 콘텐츠 표시 정책 v1.0](https://github.com/mossland/Disclosure-and-Materials/blob/main/disclosures/2026/2026-09-16_ai-content-labelling-policy.md)
